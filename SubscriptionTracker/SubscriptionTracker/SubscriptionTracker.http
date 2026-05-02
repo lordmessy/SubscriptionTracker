@@ -1,0 +1,6 @@
+@SubscriptionTracker_HostAddress = http://localhost:5188
+
+GET {{SubscriptionTracker_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

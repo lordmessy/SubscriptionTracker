@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+    <div class="field">
+        <label>Start Date</label>
+        <input type="date" id="fDate" />
+    </div>
+    <div class="sub-card">
+        <div class="sub-icon">🎬</div>
+        <div class="sub-info">
+            <div class="sub-name">Youtube</div>
+            <div class="sub-cat">Entertaimnet</div>
+        </div>
+        <span class="badge badge-active">Active</span>
+        <span class="sub-cycle">Monthly</span>
+        <span class="sub-cost">34</span>
+        <div class="sub-actions">
+            <button class="icon-btn edit-btn" onclick="openEdit(${sub.id})">✏️</button>
+            <button class="icon-btn del-btn" onclick="deleteSub(${sub.id})">🗑️</button>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subscriptions — SubTrack</title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">Sub<span>Track</span></div>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="subscriptions.html" class="active">Subscriptions</a>
+                <a href="insights.html">Insights</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <!-- TOP BAR -->
+            <div class="topbar">
+                <h1>My Subscriptions</h1>
+                <button id="addBtn">+ Add New</button>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-label">Monthly Total</div>
+                    <div class="stat-value" id="monthlyTotal">$0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Yearly Estimate</div>
+                    <div class="stat-value" id="yearlyTotal">$0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Active Services</div>
+                    <div class="stat-value" id="activeCount">0</div>
+                </div>
+            </div>
+
+            <!-- FILTER BUTTONS -->
+            <div class="filter-row">
+                <button class="chip active" onclick="filterSubs('all')">All</button>
+                <button class="chip" onclick="filterSubs('active')">Active</button>
+                <button class="chip" onclick="filterSubs('paused')">Paused</button>
+            </div>
+
+            <!-- SUBSCRIPTION LIST — JavaScript fills this -->
+            <div id="subList">
+                <p>Loading...</p>
+            </div>
+
+        </main>
+    </div>
+
+
+
+    <!-- ADD / EDIT MODAL -->  
+    <div class="overlay" id="overlay">
+        <div class="modal">
+            <div class="modal-title" id="modalTitle">Add Subscription</div>
+            <div class="form-grid">
+                <div class="field full">
+                    <label>Service Name</label>
+                    <input type="text" id="fName" placeholder="e.g. Netflix" />
+                </div>
+                <div class="field">
+                    <label>Category</label>
+                    <select id="fCategory">
+                        <option>Entertainment</option>
+                        <option>Music</option>
+                        <option>Productivity</option>
+                        <option>Developer</option>
+                        <option>Creative</option>
+                        <option>Cloud Storage</option>
+                        <option>Fitness</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Billing Cycle</label>
+                    <select id="fCycle">
+                        <option>Monthly</option>
+                        <option>Yearly</option>
+                        <option>Weekly</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Cost ($)</label>
+                    <input type="number" id="fCost" placeholder="9.99" step="0.01" />
+                </div>
+                <div class="field">
+                    <label>Start Date</label>
+                    <input type="date" id="fDate" />
+                </div>
+                <div class="field full">
+                    <label>Status</label>
+                    <select id="fStatus">
+                        <option value="true">Active</option>
+                        <option value="false">Paused</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+                <button class="btn-save" onclick="saveSubscription()">Save</button>
+            </div>
+        </div>
+    </div>
+    <!-- TOAST NOTIFICATION -->  
+    <div class="toast" id="toast"></div>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>
